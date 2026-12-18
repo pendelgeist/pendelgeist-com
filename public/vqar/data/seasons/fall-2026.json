@@ -1555,11 +1555,59 @@
           "Production I.G"
         ]
       }
+    },
+    {
+      "titleEN": "Fool Night",
+      "titleJP": "フールナイト",
+      "aired": {
+        "season": "fall",
+        "year": 2026
+      },
+      "reviews": [
+        {
+          "episodes": 1,
+          "ratingNumber": 5,
+          "text": "So this show is definitely an elite entry in the season. I know it's from a manga, but I really wasn't sure anything about it going in. The show is quite good: quite grim and dark, very well executed throughout, with an interesting setting and characters, all the things that work, and a nice production. I'm probably going to skip it for now because it's just a little bit too grim dark for me at this point, but it looks quite good and I might honestly still end up watching it, because it seems pretty cool.",
+          "dateReviewed": "2026-12-18T13:31:48-05:00"
+        }
+      ],
+      "streaming": [
+        "netflix"
+      ],
+      "anilistId": 213457,
+      "anilist": {
+        "format": "ONA",
+        "genres": [
+          "Drama",
+          "Psychological",
+          "Sci-Fi",
+          "Thriller"
+        ],
+        "tags": [
+          "Politics",
+          "Class Struggle",
+          "Eco-Horror",
+          "Dystopian",
+          "Seinen",
+          "Post-Apocalyptic",
+          "Primarily Adult Cast",
+          "Body Horror",
+          "Philosophy",
+          "Crime",
+          "Urban Fantasy",
+          "Work",
+          "Urban",
+          "Cyberpunk",
+          "Suicide"
+        ],
+        "studios": [
+          "Shaft",
+          "Sunrise"
+        ]
+      }
     }
   ],
-  "toReview": [
-    { "title": "Fool Night", "premieres": "2026-11-26", "streaming": ["netflix"], "netflixUrl": "https://www.netflix.com/title/81991076" }
-  ],
+  "toReview": [],
   "notReviewing": [
     { "title": "The Apothecary Diaries Season 3", "reason": "Continuing series", "streaming": ["crunchyroll"], "crunchyrollUrl": "https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries" },
     { "title": "Ranma1/2 (2024) Season 3", "reason": "Continuing series", "streaming": ["netflix"], "netflixUrl": "https://www.netflix.com/title/81171925" },
