@@ -4,13 +4,6 @@
   "shows": [],
   "toReview": [
     {
-      "title": "Huo Wang",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "availableNow": true
-    },
-    {
       "title": "Spirit Circle",
       "streaming": [
         "crunchyroll"
@@ -18,17 +11,11 @@
       "premieres": "2026-12-27"
     },
     {
-      "title": "Star Gate",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2026-12-30"
-    },
-    {
       "title": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392352",
       "premieres": "2026-12-30"
     },
     {
@@ -36,6 +23,7 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392350",
       "premieres": "2027-01-01"
     },
     {
@@ -43,6 +31,7 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00385540",
       "premieres": "2027-01-03"
     },
     {
@@ -57,13 +46,15 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392393",
       "premieres": "2027-01-03"
     },
     {
-      "title": "Shin Oishinbo",
+      "title": "The Fledgling Demon Lord's Starter Shop",
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392351",
       "premieres": "2027-01-04"
     },
     {
@@ -81,7 +72,7 @@
       "premieres": "2027-01-04"
     },
     {
-      "title": "The Fledgling Demon Lord's Starter Shop",
+      "title": "Shin Oishinbo",
       "streaming": [
         "crunchyroll"
       ],
@@ -95,10 +86,11 @@
       "premieres": "2027-01-05"
     },
     {
-      "title": "SSS-Class Revival Hunter",
+      "title": "Bride of the Barrier Master",
       "streaming": [
-        "crunchyroll"
+        "netflix"
       ],
+      "netflixUrl": "https://www.netflix.com/title/82036677",
       "premieres": "2027-01-06"
     },
     {
@@ -109,35 +101,30 @@
       "premieres": "2027-01-06"
     },
     {
-      "title": "Bride of the Barrier Master",
+      "title": "SSS-Class Revival Hunter",
       "streaming": [
-        "netflix"
+        "crunchyroll"
       ],
       "premieres": "2027-01-06"
-    },
-    {
-      "title": "Are You a Jirai Girl, Chihara-san?",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-07"
-    },
-    {
-      "title": "Gacha Girls Corps",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-07"
     },
     {
       "title": "Isshiki-san Wants to Know Love",
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392340",
       "premieres": "2027-01-07"
     },
     {
-      "title": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
+      "title": "Gacha Girl Corps",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00355232/gacha-girls-corps",
+      "premieres": "2027-01-07"
+    },
+    {
+      "title": "Are You a Jirai Girl, Chihara-san?",
       "streaming": [
         "crunchyroll"
       ],
@@ -148,20 +135,29 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00334356",
       "premieres": "2027-01-07"
     },
     {
-      "title": "The Guy She Was Interested In Wasn't a Guy at All",
+      "title": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "premieres": "2027-01-07"
+    },
+    {
+      "title": "The Guy She Was Interested In Wasn't a Guy At All",
       "streaming": [
         "crunchyroll"
       ],
       "premieres": "2027-01-08"
     },
     {
-      "title": "BLESS",
+      "title": "Bless",
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00393632",
       "premieres": "2027-01-08"
     },
     {
@@ -169,35 +165,8 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00378093",
       "premieres": "2027-01-08"
-    },
-    {
-      "title": "Dengeki Daisy",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-09"
-    },
-    {
-      "title": "ARCANADEA",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-09"
-    },
-    {
-      "title": "Wound & Bandage",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-09"
-    },
-    {
-      "title": "DAN-KATSU",
-      "streaming": [
-        "crunchyroll"
-      ],
-      "premieres": "2027-01-09"
     },
     {
       "title": "Hirayasumi",
@@ -214,17 +183,50 @@
       "premieres": "2027-01-09"
     },
     {
-      "title": "Inherit the Winds",
+      "title": "Dengeki Daisy",
       "streaming": [
         "crunchyroll"
       ],
-      "premieres": "2027-01-10"
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392334",
+      "premieres": "2027-01-09"
+    },
+    {
+      "title": "Wound & Bandage",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392353",
+      "premieres": "2027-01-09"
+    },
+    {
+      "title": "REINCARNATED IN A WORLD OF ROLEPLAYING GAME DAN-KATSU A GAMER STARTS A NEW GAME OF \"ADVICES TO PROGRESS THROUGH THE DUNGEONS\"",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392344",
+      "premieres": "2027-01-09"
+    },
+    {
+      "title": "ARCANADEA",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "premieres": "2027-01-09"
     },
     {
       "title": "Mercedes and the Waning Moon",
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00392391",
+      "premieres": "2027-01-10"
+    },
+    {
+      "title": "Inherit the Winds",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00393635",
       "premieres": "2027-01-10"
     },
     {
@@ -239,6 +241,7 @@
       "streaming": [
         "crunchyroll"
       ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00393053",
       "premieres": "2027-01-11"
     },
     {
@@ -253,13 +256,15 @@
       "streaming": [
         "netflix"
       ],
+      "netflixUrl": "https://www.netflix.com/title/81594317",
       "premieres": "2027-02-04"
     },
     {
       "title": "Sekiro: No Defeat",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00365595"
     }
   ],
   "notReviewing": [
@@ -268,48 +273,38 @@
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GDKHZEP8W/mashle-magic-and-muscles"
     },
     {
       "title": "Shangri-La Frontier Season 3",
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/G79H23Z8P/shangri-la-frontier"
     },
     {
-      "title": "MARRIAGETOXIN Season 2",
+      "title": "SAKAMOTO DAYS Season 2",
+      "reason": "Continuing series",
+      "streaming": [
+        "netflix"
+      ],
+      "netflixUrl": "https://www.netflix.com/title/81663325"
+    },
+    {
+      "title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GMEHME55K/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat"
     },
     {
-      "title": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+      "title": "One Punch Man Season 3 Part 2",
       "reason": "Continuing series",
       "streaming": [
-        "crunchyroll"
-      ]
-    },
-    {
-      "title": "The Cat and the Dragon Season 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "crunchyroll"
-      ]
-    },
-    {
-      "title": "Though I Am an Inept Villainess Cour 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "crunchyroll"
-      ]
-    },
-    {
-      "title": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "crunchyroll"
+        "hulu"
       ]
     },
     {
@@ -317,21 +312,52 @@
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf"
     },
     {
-      "title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
+      "title": "MARRIAGETOXIN Season 2",
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00371857/marriagetoxin"
     },
     {
-      "title": "Lord of Mysteries Season 2",
+      "title": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
       "reason": "Continuing series",
       "streaming": [
         "crunchyroll"
-      ]
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GEXH3W49E/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-world-too"
+    },
+    {
+      "title": "Though I Am an Inept Villainess Cour 2",
+      "reason": "Continuing series",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00371881/though-i-am-an-inept-villainess"
+    },
+    {
+      "title": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+      "reason": "Continuing series",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/G4PH0WJJG/medaka-kuroiwa-is-impervious-to-my-charms"
+    },
+    {
+      "title": "Akane-banashi Season 2",
+      "reason": "Continuing series",
+      "streaming": [
+        "netflix"
+      ],
+      "netflixUrl": "https://www.netflix.com/title/82701514"
+    },
+    {
+      "title": "Historié",
+      "reason": "Not streaming in the US"
     },
     {
       "title": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
@@ -341,25 +367,8 @@
       ]
     },
     {
-      "title": "SAKAMOTO DAYS Season 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "netflix"
-      ]
-    },
-    {
-      "title": "Akane-banashi Season 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "netflix"
-      ]
-    },
-    {
-      "title": "One-Punch Man Season 3 Part 2",
-      "reason": "Continuing series",
-      "streaming": [
-        "hulu"
-      ]
+      "title": "BanG Dream! MyGO!!!!! // Ave Mujica",
+      "reason": "Continuing series"
     },
     {
       "title": "The Fable Season 2",
@@ -369,66 +378,30 @@
       ]
     },
     {
-      "title": "Disney Twisted-Wonderland: The Animation Season 2: Episode of Savanaclaw",
+      "title": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+      "reason": "Not streaming in the US"
+    },
+    {
+      "title": "Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW",
       "reason": "Continuing series",
       "streaming": [
         "hulu"
       ]
     },
     {
-      "title": "YAIBA: Samurai Legend Season 2",
+      "title": "The Cat and the Dragon Season 2",
+      "reason": "Continuing series",
+      "streaming": [
+        "crunchyroll"
+      ],
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GT00378117/the-cat-and-the-dragon"
+    },
+    {
+      "title": "Shin Samurai-den YAIBA 2",
       "reason": "Continuing series"
     },
     {
-      "title": "BanG Dream! MyGO!!!!! // Ave Mujica",
-      "reason": "Continuing series"
-    },
-    {
-      "title": "Red Cat Ramen Season 2",
-      "reason": "Continuing series"
-    },
-    {
-      "title": "MONOGATARI Series: OFF & MONSTER Season - Wazamonogatari: Karen Ogre",
-      "reason": "Continuing series"
-    },
-    {
-      "title": "Cardfight!! Vanguard Veil Lift",
-      "reason": "Continuing series"
-    },
-    {
-      "title": "Theatre of Darkness: Yamishibai 18",
-      "reason": "Continuing series"
-    },
-    {
-      "title": "Historie",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "Tsugumi Project",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "In a World Full of Zombies I'm the Only One Who Doesn't Get Attacked",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "Living It Up in Another World Until I Get Bored",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "A Pen, Handcuffs, and a Common-Law Marriage",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "Getting Shots on a Frying Pan",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "Mera × Death: The Strange Love Between Me and the Reaper",
-      "reason": "Not streaming in the US"
-    },
-    {
-      "title": "Mob-gao Reijou: Otomege Sekai no Akuyaku Reijou ni Tensei Shita noni Doushite Kou Natta",
+      "title": "Toratsugumi: Tsugumi Project",
       "reason": "Not streaming in the US"
     },
     {
@@ -436,22 +409,36 @@
       "reason": "Not streaming in the US"
     },
     {
+      "title": "Pen to Wappa to Jijitsukon",
+      "reason": "Not streaming in the US"
+    },
+    {
+      "title": "Mera×Death: Shinigami to Boku no Ijou na Koi",
+      "reason": "Continuing series"
+    },
+    {
+      "title": "Love Live! Hasunosora Jogakuin School Idol Club",
+      "reason": "Continuing series"
+    },
+    {
+      "title": "Isekai Douraku ni Akitara",
+      "reason": "Not streaming in the US"
+    },
+    {
       "title": "Charisma",
       "reason": "Not streaming in the US"
     },
     {
-      "title": "Booty Royale: Never Go Down Without a Fight!",
-      "reason": "Not paying for another service ($13/mo)",
-      "streaming": [
-        "oceanveil"
-      ]
+      "title": "Ramen Aka Neko: Sono ni",
+      "reason": "Continuing series"
     },
     {
-      "title": "He Does a Body Good",
-      "reason": "Not paying for another service ($13/mo)",
-      "streaming": [
-        "oceanveil"
-      ]
+      "title": "Nabe ni Dangan wo Ukenagara",
+      "reason": "Not streaming in the US"
+    },
+    {
+      "title": "FUNtasic Precure!",
+      "reason": "Not streaming in the US"
     }
   ]
 }

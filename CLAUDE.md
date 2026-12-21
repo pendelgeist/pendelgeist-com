@@ -19,6 +19,7 @@ npm run validate-vqar -- ./draft.json      # or check a local file/URL directly
 npm run validate-anilist                   # cross-checks VQAR titles/ids against AniList (live, slow)
 npm run fetch-anilist-tags                 # fills each review's generated `anilist` object from AniList
 npm run fetch-anilist-tags -- --from=a.json,b.json   # same, from responses to --print-queries run by hand
+npm run fetch-season-lineup -- winter-2027 # fills a season's toReview/notReviewing from AniList
 npm run build-vqar-index                   # regenerate public/vqar/data/index.json from the season files
 ```
 
@@ -163,7 +164,11 @@ README → "Lineups and shelves".
 
 **Starting a season**: add `seasons/<season>-<year>.json` with a matching `id`, a `name`,
 `"current": true`, and empty `shows`/`toReview`/`notReviewing` — then **remove `current` from the
-previous season**, since exactly one may carry it. Rebuild the index and run the tests. Full
+previous season**, since exactly one may carry it. Fill the lists with
+`npm run fetch-season-lineup -- <id>` (it creates the file, without `current`, if it's missing; use
+`--print-query` and `--from` if AniList is unreachable) rather than writing a new query: its rules
+leave out Chinese/Korean shows, adult titles, OceanVeil exclusives and obscure shows. Rebuild the
+index and run the tests. Full
 runbook, with the shape of each field, is in the README under "Starting a new season".
 
 Never hand-edit `public/vqar/data/index.json`; it's generated, and `build-vqar-index` refuses
