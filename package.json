@@ -9,7 +9,8 @@
     "build-vqar-index": "node scripts/build-vqar-index.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "fetch-anilist-tags": "node scripts/fetch-anilist-tags.js"
+    "fetch-anilist-tags": "node scripts/fetch-anilist-tags.js",
+    "fetch-season-lineup": "node scripts/fetch-season-lineup.js"
   },
   "dependencies": {
     "graphql": "^17.0.2"

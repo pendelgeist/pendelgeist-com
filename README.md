@@ -465,8 +465,13 @@ Four steps, and only the third is easy to forget:
    JSON
    ```
 
-2. **Fill in `toReview` and `notReviewing`** as you triage the season's lineup — plain strings, or
-   objects when you know streaming, a premiere day or a reason (see above). `shows` fills in as you go.
+2. **Fill in `toReview` and `notReviewing`** from AniList (see "Fetching a season's lineup"
+   below), then triage by hand — plain strings, or objects when you know streaming, a premiere day
+   or a reason (see above). `shows` fills in as you go.
+
+   ```
+   npm run fetch-season-lineup -- fall-2026
+   ```
 
 3. **Take `"current": true` off the previous season** (`summer-2026.json` here). Exactly one
    season may carry it, and it's what the index's `currentSeason` — the page's default
@@ -487,6 +492,39 @@ only current one.
 A season id that isn't `<season>-<year>` is a shelf, not a lineup (see below), and needs an
 explicit numeric `sortKey` instead, higher meaning more recent — lineups sort at
 `year * 10 + season`, so `20263` sits where a fall-2026 would.
+
+### Fetching a season's lineup
+
+`scripts/fetch-season-lineup.js` holds the AniList query for a whole season and sorts the result into
+the two lists. It creates the season file if it's missing (without `current`), and only ever adds:
+a show already in the file, in any list, is left as it is, so it's safe to rerun as more shows are
+announced.
+
+```
+npm run fetch-season-lineup -- winter-2027 --dry-run    # report what it would add
+npm run fetch-season-lineup -- winter-2027              # write it
+```
+
+Where AniList can't be reached, run the query by hand in [AniList's GraphiQL](https://anilist.co/graphiql)
+and import the response:
+
+```
+npm run fetch-season-lineup -- winter-2027 --print-query
+npm run fetch-season-lineup -- winter-2027 --from=saved.json
+```
+
+The rules are in `scripts/seasonLineup.js`:
+
+- **Counted:** Japanese TV and ONA series. Chinese, Korean and Taiwanese shows, films, specials and
+  shorts are left out, and so are adult titles, anything only on OceanVeil, and obscure shows (fewer
+  than 1,000 AniList users and no US service).
+- **To Be Reviewed:** new shows with a US stream.
+- **Not Reviewing:** sequels and spin-offs (`"Continuing series"`), then new shows with no US stream
+  (`"Not streaming in the US"`).
+
+It ends by listing titles in the file that AniList didn't return under the same name. Check
+`premieres` too: AniList has the Japanese broadcast day, which for a late-night show is often a day
+after its US stream.
 
 ### Lineups and shelves
 

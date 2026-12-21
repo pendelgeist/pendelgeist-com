@@ -2,6 +2,12 @@
   "currentSeason": "fall-2026",
   "seasons": [
     {
+      "id": "winter-2027",
+      "name": "Winter 2027",
+      "file": "/vqar/data/seasons/winter-2027.json",
+      "shows": 0
+    },
+    {
       "id": "fall-2026",
       "name": "Fall 2026",
       "file": "/vqar/data/seasons/fall-2026.json",
