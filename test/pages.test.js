@@ -101,3 +101,27 @@ for (const [name, htmlPath] of Object.entries(PAGES)) {
     );
   });
 }
+
+// PAGES is written out by hand, so a new page could otherwise skip every check here.
+test('PAGES lists every page on the site', () => {
+  const publicDir = path.join(__dirname, '../public');
+  const found = fs.readdirSync(publicDir, { recursive: true })
+    .filter(file => file.endsWith('.html'))
+    .map(file => path.join(publicDir, file));
+  assert.deepEqual(found.sort(), Object.values(PAGES).sort());
+});
+
+test('every page has its own meta description', () => {
+  const seen = new Map();
+  for (const [name, htmlPath] of Object.entries(PAGES)) {
+    const { document } = new JSDOM(fs.readFileSync(htmlPath, 'utf-8')).window;
+    const tags = document.querySelectorAll('head meta[name="description"]');
+    assert.equal(tags.length, 1, `expected ${name} to have exactly one meta description`);
+
+    const text = tags[0].content.trim();
+    // Search results cut a description off at roughly 160 characters.
+    assert.ok(text.length >= 50 && text.length <= 160, `${name}'s description is ${text.length} characters`);
+    assert.ok(!seen.has(text), `${name} has the same description as ${seen.get(text)}`);
+    seen.set(text, name);
+  }
+});
