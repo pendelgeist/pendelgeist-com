@@ -5,8 +5,19 @@
  * hand-written body text actually needs.
  *
  * Everything here builds DOM nodes rather than assigning innerHTML, so a
- * stray '<' in a review body is text, never markup.
+ * stray '<' in a review body is text, never markup. A link has to be http(s)
+ * or within the site; anything else stays as its source text.
  */
+
+/**
+ * An allowlist, not a check for `javascript:`, since browsers ignore the
+ * whitespace and control characters that would hide one from a blocklist. The
+ * prose is committed by hand, so what this mostly catches is a typo.
+ * @param {string} url
+ */
+function isSafeHref(url) {
+  return /^(https?:\/\/|[/#])/i.test(url);
+}
 
 /**
  * @param {string} text
@@ -29,13 +40,16 @@ export function parseInline(text) {
       const em = document.createElement('em');
       em.textContent = match[2];
       nodes.push(em);
-    } else {
+    } else if (isSafeHref(match[4])) {
       const a = document.createElement('a');
       a.href = match[4];
       a.textContent = match[3];
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       nodes.push(a);
+    } else {
+      // Left visible so the mistake shows on the page instead of vanishing.
+      nodes.push(document.createTextNode(match[0]));
     }
     lastIndex = pattern.lastIndex;
   }

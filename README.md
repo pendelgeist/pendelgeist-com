@@ -22,7 +22,8 @@ The Worker (`src/worker.js`) also backs a small GraphQL API over the same anime 
 - `public/theme.js` / `public/theme-palette.js` — the theme picker (see below) and the
   color-math behind the two random themes, loaded by every page.
 - `public/inline-markdown.js` — the tiny `**bold**`/`*italic*`/`[text](url)` parser the
-  page that renders committed prose (`/nasubi`) uses.
+  page that renders committed prose (`/nasubi`) uses. A link has to be `http(s)://` or within
+  the site (`/…`, `#…`); anything else, like a `javascript:` URL, shows as its source text.
 - `public/streaming.js` — streaming service metadata + badge rendering, shared by `/vqar` and
   `scripts/validateSeason.js`.
 - `public/vqar/list-entries.js` — the shape of a `toReview`/`notReviewing` list entry (a title string
@@ -52,6 +53,9 @@ The Worker (`src/worker.js`) also backs a small GraphQL API over the same anime 
   worth showing (not when it's the lineup the show sits in).
 - `src/worker.js` / `src/schema.js` — the Worker's fetch handler and GraphQL schema/resolvers.
 - `src/recommend.js` — the `recommend` query's scoring (see "Recommendations").
+
+Each page's `<head>` carries its own `<meta name="description">`, the summary search engines
+show, of 50 to 160 characters. `test/pages.test.js` checks that every page has one.
 
 ## Theme
 
