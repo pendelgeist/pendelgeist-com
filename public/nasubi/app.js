@@ -187,7 +187,8 @@ async function loadDataset(id) {
 function renderDataset() {
   const id = dom.datasetSelect.value;
   const term = dom.dataSearch.value.trim().toLowerCase();
-  const data = /** @type {any[]} */ (datasetCache[id] ?? []);
+  const data = /** @type {any[]|undefined} */ (datasetCache[id]);
+  if (!data) return; // still loading, or it failed: showDataset has said which
   const { columns } = DATASETS[id];
 
   const filtered = term
@@ -214,20 +215,32 @@ function renderDataset() {
   dom.dataTableWrap.appendChild(createDataTable(cols, rows));
 }
 
-async function initBrowseData() {
-  await loadDataset(dom.datasetSelect.value);
-  renderDataset();
+/**
+ * Loads and shows the picked dataset. A failure is reported here, in place of
+ * the table, so one bad file doesn't take the analysis above down with it.
+ */
+async function showDataset() {
+  const id = dom.datasetSelect.value;
+  const status = document.createElement('div');
+  status.className = 'loading';
+  status.textContent = 'LOADING…';
+  dom.dataTableWrap.replaceChildren(status);
+  try {
+    await loadDataset(id);
+  } catch (error) {
+    console.error('Error loading a Nasubi dataset:', error);
+    status.style.color = 'red';
+    status.textContent = `ERROR: ${error instanceof Error ? error.message : 'Unknown error'}`;
+    return;
+  }
+  // Another dataset may have been picked while this one loaded.
+  if (dom.datasetSelect.value === id) renderDataset();
+}
 
-  dom.datasetSelect.addEventListener('change', async () => {
-    dom.dataTableWrap.replaceChildren();
-    const loading = document.createElement('div');
-    loading.className = 'loading';
-    loading.textContent = 'LOADING…';
-    dom.dataTableWrap.appendChild(loading);
-    await loadDataset(dom.datasetSelect.value);
-    renderDataset();
-  });
+async function initBrowseData() {
+  dom.datasetSelect.addEventListener('change', showDataset);
   dom.dataSearch.addEventListener('input', renderDataset);
+  await showDataset();
 }
 
 async function init() {

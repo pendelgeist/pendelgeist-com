@@ -62,17 +62,19 @@ const sampleData = {
 
 let importCounter = 0;
 
-async function loadApp({ data = sampleData, ok = true, status = 200, localStorage = createLocalStorageStub() } = {}) {
+async function loadApp({ data = sampleData, ok = true, status = 200, localStorage = createLocalStorageStub(), reducedMotion = false } = {}) {
   const html = fs.readFileSync(INDEX_HTML_PATH, 'utf-8');
   const dom = new JSDOM(html, { url: 'http://localhost/eva-tv/index.html', runScripts: 'outside-only' });
 
   global.document = dom.window.document;
   global.fetch = async () => ({ ok, status, json: async () => data });
   global.localStorage = localStorage;
-  dom.window.HTMLElement.prototype.scrollIntoView = () => {};
+  const scrolls = [];
+  dom.window.HTMLElement.prototype.scrollIntoView = (options) => scrolls.push(options);
+  dom.window.matchMedia = (query) => ({ matches: query.includes('prefers-reduced-motion') && reducedMotion });
 
   await import(`${pathToFileURL(APP_JS_PATH)}?t=${importCounter++}`);
-  return { document: dom.window.document, localStorage };
+  return { document: dom.window.document, localStorage, scrolls };
 }
 
 function nodeIds(document) {
@@ -207,4 +209,13 @@ test('a failed fetch shows an error in the timeline track', async () => {
   const { document } = await loadApp({ ok: false, status: 500 });
 
   assert.match(document.getElementById('timelineTrack').textContent, /ERROR: HTTP 500/);
+});
+
+test('a jump scrolls smoothly, unless the reader prefers reduced motion', async () => {
+  for (const [reducedMotion, behavior] of [[false, 'smooth'], [true, 'auto']]) {
+    const { document, scrolls } = await loadApp({ reducedMotion });
+    document.querySelector('[data-id="eva-01-berserk"]').click();
+    document.querySelector('.detail-links .jump-link').click();
+    assert.equal(scrolls.at(-1).behavior, behavior);
+  }
 });

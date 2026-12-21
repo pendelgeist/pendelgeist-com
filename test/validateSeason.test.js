@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateSeason, validateSeasonCollection } from '../scripts/validateSeason.js';
+import { makeSeason, makeShow } from './fixtures.js';
 
 function cleanSeason() {
   return {
@@ -768,4 +769,25 @@ test('flags a malformed watched record', () => {
     const issues = validateSeason(season);
     assert.ok(issues.some(i => i.includes('"Cool Show"') && pattern.test(i)), `accepted ${what}: ${JSON.stringify(issues)}`);
   }
+});
+
+test('flags a link that is not a full http(s) URL, on a show or a list entry', () => {
+  const show = (url) => makeSeason({
+    id: 'spring-2026', name: 'Spring 2026', toReview: [], notReviewing: [],
+    shows: [makeShow({ titleEN: 'Linked', ratingNumber: 3, dateReviewed: '2026-04-01T08:00:00-04:00', netflixUrl: url })],
+  });
+  const entry = (url) => makeSeason({
+    id: 'spring-2026', name: 'Spring 2026', shows: [], notReviewing: [], toReview: [{ title: 'Linked', netflixUrl: url }],
+  });
+  for (const build of [show, entry]) {
+    for (const url of ['javascript:alert(1)', 'www.netflix.com/title/1', '/title/1']) {
+      assert.match(validateSeason(build(url)).join('\n'), /malformed netflixUrl/, url);
+    }
+    assert.deepEqual(validateSeason(build('https://www.netflix.com/title/1')), []);
+  }
+});
+
+test('reports a show that is not an object instead of crashing on it', () => {
+  const issues = validateSeason(makeSeason({ id: 'spring-2026', name: 'Spring 2026', shows: [null, 'Title'], toReview: [], notReviewing: [] }));
+  assert.deepEqual(issues, ['shows[0] is malformed (expected an object)', 'shows[1] is malformed (expected an object)']);
 });

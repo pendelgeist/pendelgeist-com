@@ -319,10 +319,9 @@ export function computeRevisits(reviews) {
 }
 
 /**
- * Every liked OP and ED. A liking is a bare `"op": true` / `"ed": true`
- * marking (or a list of the numbered ones, `"op": [1, 2]`) with no rating to
- * rank by, so it's every one of them, uncapped, by title. `which` says which
- * OP/ED when the marking numbered them, and is "-" when it didn't.
+ * Every liked OP and ED. A liking is a bare marking, the list of the numbers
+ * liked (`"op": [1, 2]`), with no rating to rank by, so it's every one of
+ * them, uncapped, by title. `which` says which: "OP 1, 2".
  * @param {ReturnType<typeof flattenReviews>} reviews
  */
 export function computeOpEdHighlights(reviews) {

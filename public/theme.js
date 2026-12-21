@@ -136,7 +136,7 @@ function themeLink(themeId) {
  * @param {string|null} saved
  */
 function migrateSavedTheme(saved) {
-  if (saved && saved in LEGACY_RANDOM_MODES) {
+  if (saved && Object.hasOwn(LEGACY_RANDOM_MODES, saved)) {
     const palette = readSavedPalette(saved);
     if (palette) savePalette('random', { ...palette, 'color-scheme': LEGACY_RANDOM_MODES[saved] });
     try {
@@ -201,7 +201,7 @@ function buildPicker() {
   // A link naming a theme the picker doesn't know is ignored rather than
   // allowed to reset the reader's own choice.
   const linked = takeLinkedTheme();
-  const linkedTheme = linked && (THEMES.some(theme => theme.id === linked) || linked in LEGACY_RANDOM_MODES) ? linked : null;
+  const linkedTheme = linked && (THEMES.some(theme => theme.id === linked) || Object.hasOwn(LEGACY_RANDOM_MODES, linked)) ? linked : null;
   const savedTheme = migrateSavedTheme(linkedTheme ?? readSavedTheme());
   if (linkedTheme !== null) saveTheme(savedTheme);
   select.value = savedTheme;

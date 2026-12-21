@@ -19,7 +19,9 @@ export async function anilistRequest(query, variables) {
     headers: { 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
-  const body = await response.json();
+  // An outage or a proxy's refusal answers with a page, not JSON.
+  const body = await response.json().catch(() => null);
+  if (!body) throw new Error(`HTTP ${response.status} from AniList, with no JSON in it`);
   if (!response.ok || body.errors) {
     const message = body.errors?.map(e => e.message).join('; ') ?? `HTTP ${response.status}`;
     throw new Error(message);

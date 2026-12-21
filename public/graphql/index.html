@@ -68,7 +68,7 @@
       </div>
       <p>
         Not sure what fields are available? Run "Explore a type's fields" above (swap
-        <code>name: "Season"</code> for <code>"Review"</code>, <code>"SubReview"</code>,
+        <code>name: "Season"</code> for <code>"Review"</code>, <code>"Show"</code>,
         or <code>"Query"</code> itself), or see the full reference below.
       </p>
     </div>
@@ -111,6 +111,25 @@
         <li><code>sharedGenres: [String!]!</code>, <code>sharedTags: [String!]!</code> &mdash; what got it picked</li>
       </ul>
 
+      <h3>LikedShow</h3>
+      <ul class="show-list">
+        <li><code>input: String!</code> &mdash; the title as it was searched, or the id</li>
+        <li><code>found: Boolean!</code> &mdash; false when AniList had nothing for it</li>
+        <li><code>anilistId: Int</code>, <code>title: String</code> &mdash; what AniList matched it to</li>
+      </ul>
+
+      <h3>TasteFeature</h3>
+      <ul class="show-list">
+        <li><code>name: String!</code>, <code>kind: String!</code> &mdash; the genre or tag, and which of the two it is</li>
+        <li><code>weight: Float!</code> &mdash; the share of the liked shows that carry it, 0&ndash;1</li>
+      </ul>
+
+      <h3>SeasonSummary</h3>
+      <ul class="show-list">
+        <li><code>id: ID!</code></li>
+        <li><code>name: String!</code></li>
+      </ul>
+
       <h3>Season</h3>
       <ul class="show-list">
         <li><code>id: ID!</code></li>
@@ -147,11 +166,23 @@
         <li><code>aired: Aired</code> &mdash; when it first aired, from AniList</li>
         <li><code>reviews: [Review!]!</code> &mdash; every review of it, oldest first</li>
         <li><code>ratingNumber: Float</code>, <code>ratingText: String</code> &mdash; the current rating: the latest review's</li>
-        <li><code>op: Boolean</code>, <code>ed: Boolean</code> &mdash; true when an opening/ending was liked; the numbers are in <code>opNumbers</code>/<code>edNumbers</code></li>
+        <li><code>op: Boolean</code>, <code>ed: Boolean</code> &mdash; true when an opening/ending was liked</li>
+        <li><code>opNumbers: [Int!]</code>, <code>edNumbers: [Int!]</code> &mdash; which ones, null when none were</li>
         <li><code>watched: Watched</code> &mdash; when the show was watched, null when not recorded</li>
         <li><code>season: ID!</code> &mdash; id of the season file it's listed in</li>
         <li><code>seasonName: String!</code> &mdash; display name of that season</li>
-        <li><code>anilistId: Int</code> &mdash; optional AniList media id, when set</li>
+        <li><code>anilistId: Int</code>, <code>annId: Int</code> &mdash; optional AniList and Anime News Network ids</li>
+        <li><code>anilist: AniListInfo</code> &mdash; its AniList format, genres, tags and studios; null without an <code>anilistId</code></li>
+        <li><code>wikipediaUrl: String</code>, <code>wikipediaJaUrl: String</code> &mdash; optional English and Japanese articles</li>
+        <li><code>streaming: [String!]</code> &mdash; service keys, null when none are recorded</li>
+        <li><code>crunchyrollUrl</code>, <code>hidiveUrl</code>, <code>netflixUrl</code>, <code>huluUrl</code>, <code>primeUrl</code>, <code>youtubeUrl</code>: <code>String</code> &mdash; optional direct links</li>
+      </ul>
+
+      <h3>AniListInfo</h3>
+      <ul class="show-list">
+        <li><code>format: String</code> &mdash; AniList's own name for it, like <code>TV</code>, <code>ONA</code> or <code>MOVIE</code></li>
+        <li><code>genres: [String!]!</code>, <code>studios: [String!]!</code></li>
+        <li><code>tags: [String!]!</code> &mdash; the more relevant ones, without spoiler or adult tags</li>
       </ul>
 
       <h3>Review</h3>

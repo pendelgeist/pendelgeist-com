@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { graphql, buildSchema } from 'graphql';
+import fs from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { graphql, buildSchema, isObjectType } from 'graphql';
 import { typeDefs, makeRootValue } from '../src/schema.js';
 import { createPathFetchStub } from './helpers.js';
 import { SHOW_KEYS, REVIEW_KEYS, WATCHED_KEYS, AIRED_KEYS } from '../scripts/validateSeason.js';
@@ -500,4 +502,27 @@ test('Season.lineup is true for a season reviewed live and false for the Backlog
     { titleEN: 'Untagged Old Show', aired: { season: null, year: 1990 }, season: 'backlog' },
     { titleEN: 'Undated Old Show', aired: null, season: 'backlog' },
   ]);
+});
+
+test('the Schema Reference on /graphql covers every type and field, and names no others', () => {
+  const html = fs.readFileSync(new URL('../public/graphql/index.html', import.meta.url), 'utf-8');
+  const { document } = new JSDOM(html).window;
+  const sections = new Map([...document.querySelectorAll('#schemaDocs h3')]
+    .map((h3) => [h3.textContent, h3.nextElementSibling]));
+  const types = Object.values(buildSchema(typeDefs).getTypeMap())
+    .filter((type) => isObjectType(type) && !type.name.startsWith('__'));
+
+  assert.deepEqual([...sections.keys()].sort(), types.map((type) => type.name).sort());
+  for (const type of types) {
+    // Each <code> opens with the field it documents: "titleEN: String!", "season(id: ID!): Season", "hidiveUrl".
+    const documented = [...sections.get(type.name).querySelectorAll('li')]
+      .flatMap((li) => [...li.querySelectorAll('code')].map((code) => /^\w+/.exec(code.textContent)?.[0]));
+    for (const field of Object.keys(type.getFields())) {
+      assert.ok(documented.includes(field), `${type.name}.${field} isn't in the Schema Reference`);
+    }
+  }
+  // The types suggested for the introspection example have to exist.
+  for (const [, name] of document.body.textContent.matchAll(/"([A-Z]\w+)"/g)) {
+    assert.ok(types.some((type) => type.name === name), `the page suggests a type "${name}" that isn't in the schema`);
+  }
 });

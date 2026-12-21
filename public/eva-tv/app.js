@@ -335,7 +335,9 @@ function openDetail(id, { scroll }) {
   if (dom.detailBackdrop) dom.detailBackdrop.hidden = false;
 
   if (scroll && node) {
-    node.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    // An explicit behavior here isn't covered by any CSS reduced-motion rule.
+    const reducedMotion = document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    node.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 }
 

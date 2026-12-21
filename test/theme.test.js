@@ -250,3 +250,10 @@ test('the share button copies a link to this page in the current theme', async (
 
   assert.equal(copied, 'http://localhost/vqar?season=fall-2026&theme=gameboy');
 });
+
+test('a ?theme= naming something every object inherits is ignored like any other unknown id', async () => {
+  const localStorage = createLocalStorageStub();
+  localStorage.setItem('pendelgeist:theme', 'eva-01');
+  await loadThemeScript({ localStorage, url: 'http://localhost/?theme=toString' });
+  assert.equal(localStorage.getItem('pendelgeist:theme'), 'eva-01');
+});

@@ -56,6 +56,15 @@ function timestampIssues(label, field, value, now) {
   return issues;
 }
 
+/**
+ * Whether a link field can be used as an `href` as it is: a full http(s) URL.
+ * Anything else would be a broken relative link, or a `javascript:` one.
+ * @param {unknown} value
+ */
+function isWebUrl(value) {
+  return typeof value === 'string' && /^https?:\/\/\S+$/i.test(value);
+}
+
 const STREAMING_KEYS = new Set(Object.keys(STREAMING_SERVICES));
 
 /** @param {string[]} list */
@@ -119,8 +128,8 @@ function validateListEntries(list, listName) {
       issues.push(`${where} in ${listName} has a malformed reason (expected a non-empty string)`);
     }
     for (const key of Object.values(STREAMING_URL_FIELDS)) {
-      if (entry[key] !== undefined && (typeof entry[key] !== 'string' || entry[key].trim() === '')) {
-        issues.push(`${where} in ${listName} has a malformed ${key} (expected a URL string)`);
+      if (entry[key] !== undefined && !isWebUrl(entry[key])) {
+        issues.push(`${where} in ${listName} has a malformed ${key} (expected a full https:// URL)`);
       }
     }
   });
@@ -370,11 +379,16 @@ export function validateSeason(season, { filename, now = Date.now() } = {}) {
     issues.push('season has a malformed sortKey (expected a number)');
   }
   // The current season is the one being reviewed live, so it has to be a
-  // lineup - never a shelf like the Backlog.
+  // lineup - never a shelf.
   if (season.current === true && typeof season.id === 'string' && !isLineup(season)) {
     issues.push(`season "${season.id}" is marked current, but only a lineup (an id like "spring-2026") can be the current season`);
   }
-  const shows = Array.isArray(season.shows) ? season.shows : [];
+  const isShow = (show) => typeof show === 'object' && show !== null && !Array.isArray(show);
+  const allShows = Array.isArray(season.shows) ? season.shows : [];
+  allShows.forEach((show, i) => {
+    if (!isShow(show)) issues.push(`shows[${i}] is malformed (expected an object)`);
+  });
+  const shows = allShows.filter(isShow);
   const toReviewEntries = Array.isArray(season.toReview) ? season.toReview : [];
   const notReviewingEntries = Array.isArray(season.notReviewing) ? season.notReviewing : [];
   issues.push(...validateListEntries(toReviewEntries, 'toReview'), ...validateListEntries(notReviewingEntries, 'notReviewing'));
@@ -443,8 +457,8 @@ export function validateSeason(season, { filename, now = Date.now() } = {}) {
       }
     }
     for (const key of URL_FIELDS) {
-      if (r[key] !== undefined && (typeof r[key] !== 'string' || r[key].trim() === '')) {
-        issues.push(`"${label}" has a malformed ${key} (expected a URL string)`);
+      if (r[key] !== undefined && !isWebUrl(r[key])) {
+        issues.push(`"${label}" has a malformed ${key} (expected a full https:// URL)`);
       }
     }
     if (r.anilist !== undefined) issues.push(...anilistIssues(label, r));
@@ -484,7 +498,7 @@ export function validateSeasonCollection(seasons) {
   const byAnilistId = new Map();
   for (const season of seasons) {
     for (const show of Array.isArray(season.shows) ? season.shows : []) {
-      if (!Number.isInteger(show.anilistId)) continue;
+      if (!Number.isInteger(show?.anilistId)) continue;
       byAnilistId.set(show.anilistId, [...(byAnilistId.get(show.anilistId) ?? []), `"${show.titleEN}" (${season.id})`]);
     }
   }
