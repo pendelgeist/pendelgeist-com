@@ -1302,3 +1302,8 @@ test('each rating chip carries its tier\'s full name as a tooltip', async () => 
   assert.ok(chips.some((c) => c.title === "Yeah, Here's Hoping"));
   assert.ok(chips.every((c) => c.title));
 });
+
+test('a ?sort= naming something every object inherits falls back to Most Recent', async () => {
+  const { document } = await loadFiltered('?sort=toString');
+  assert.equal(document.getElementById('sortBy').value, 'recent');
+});

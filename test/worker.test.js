@@ -92,3 +92,36 @@ test('OPTIONS /graphql answers the CORS preflight', async () => {
   assert.equal(response.status, 204);
   assert.equal(response.headers.get('access-control-allow-origin'), '*');
 });
+
+test('POST /graphql with a field of the wrong type returns a 400, not a graphql-js internal error', async () => {
+  for (const body of [
+    { query: 123 },
+    { query: '{ seasons { id } }', variables: 'x' },
+    { query: '{ seasons { id } }', variables: [1] },
+    { query: '{ seasons { id } }', operationName: 5 },
+  ]) {
+    const response = await worker.fetch(
+      new Request('https://pendelgeist.com/graphql', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      }),
+      fakeEnv()
+    );
+    assert.equal(response.status, 400, JSON.stringify(body));
+    assert.match((await response.json()).errors[0].message, /has to be/);
+  }
+});
+
+test('POST /graphql accepts null variables and operationName, as GraphQL clients send them', async () => {
+  const response = await worker.fetch(
+    new Request('https://pendelgeist.com/graphql', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ query: '{ seasons { id } }', variables: null, operationName: null }),
+    }),
+    fakeEnv()
+  );
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).errors, undefined);
+});

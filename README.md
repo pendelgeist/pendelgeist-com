@@ -20,7 +20,7 @@ The Worker (`src/worker.js`) also backs a small GraphQL API over the same anime 
   `public/games/styles.css`, and so on — deliberately holding its own copy of anything
   page-specific rather than sharing it.
 - `public/theme.js` / `public/theme-palette.js` — the theme picker (see below) and the
-  color-math behind the two random themes, loaded by every page.
+  color math behind the Random theme, loaded by every page.
 - `public/inline-markdown.js` — the tiny `**bold**`/`*italic*`/`[text](url)` parser the
   page that renders committed prose (`/nasubi`) uses. A link has to be `http(s)://` or within
   the site (`/…`, `#…`); anything else, like a `javascript:` URL, shows as its source text.
@@ -62,7 +62,7 @@ show, of 50 to 160 characters. `test/pages.test.js` checks that every page has o
 Every page loads `theme.js`, which adds a theme `<select>` into the `<nav>` and persists
 the choice to `localStorage` (`pendelgeist:theme`). Picking a theme sets `data-theme="..."`
 on `<html>`; "Auto" removes it and falls back to the OS/browser preference. An inline
-script in each page's `<head>` applies a saved theme (and, for the random themes, its
+script in each page's `<head>` applies a saved theme (and, for Random, its
 saved palette — see below) before first paint to avoid a flash of the wrong theme.
 
 A theme can be shared by link: `?theme=<id>` on any page (`/vqar?theme=manga-seinen-cinema`)
@@ -430,7 +430,7 @@ Edit the season's file under `public/vqar/data/seasons/`, then rebuild and check
 
 ```
 $EDITOR public/vqar/data/seasons/summer-2026.json
-npm run build-vqar-index    # a no-op unless id/name/current changed, and it validates either way
+npm run build-vqar-index    # updates the season's show count, and validates everything
 npm test
 git commit -am "Add <show> to Summer 2026"
 ```
@@ -732,10 +732,9 @@ It's a horizontally-scrolling timeline anchored to the 26 TV episodes plus a fin
 `public/eva-tv/app.js` fetches `data.json` directly (no index indirection, since it's one
 file), lays out one column per episode with its entries as clickable nodes, and opens the
 selected entry in a fixed detail panel at the bottom — including its "jump to" links. A
-long episode's entries flow into extra side-by-side sub-columns via plain CSS multi-column
-layout (`columns` on `.episode-entries`, sized against a viewport-derived height on
-`.timeline-scroll`) rather than a fixed per-episode count, so the split adapts to whatever
-height is actually available in portrait or landscape. Editing the content means editing
+long episode's entries flow into extra side-by-side sub-columns that `app.js` packs
+(`packEntriesIntoSubcolumns`) by measuring each entry against the height the timeline has, and
+packs again on a resize, so the split adapts to portrait or landscape. Editing the content means editing
 `data.json` and redeploying — there's no live external data source to keep in sync here,
 unlike VQAR.
 
@@ -752,7 +751,7 @@ Like the Evangelion page, all its content is committed JSON, under
   `KOREA_SECTION_ORDER` in `app.js` — reordering the narrative means editing those arrays,
   not the JSON. A section is `{ heading, body, columns?, rows?, chart?, items? }`: `body` is
   an array of paragraphs (supports `**bold**`, `*italic*`, `[text](url)` links via a small
-  inline parser in `app.js`, not real Markdown); `columns`/`rows` render a sortable table;
+  inline parser, `public/inline-markdown.js`, not real Markdown); `columns`/`rows` render a sortable table;
   `chart` (`{ labelKey, valueKey }`, both matching entries in `columns`) adds a bar chart
   above it for a single numeric column; `items` (`[{ jp, en }]`) renders a bilingual list
   instead of a table, used for the Korea "oddities". `japan.keyTakeaways` and
@@ -1036,10 +1035,13 @@ the Worker.
 
 ```
 npm install
-npm test
+npm run check   # everything CI runs: the tests, and a trial bundle of the Worker
+npm test        # just the tests
 npm run dev     # wrangler dev, for exercising the Worker (including /graphql) locally
-npm run deploy  # wrangler deploy
 ```
+
+Merging to `main` deploys the site through Cloudflare Workers Builds, and each pull request gets a
+preview link from it. `npm run deploy` deploys by hand, which is rarely needed.
 
 Tests (`test/`) run against the real `app.js` and `index.html` with a mocked
 `fetch`/`localStorage` via jsdom — see `test/helpers.js` for the page loaders (`loadApp`) and stubs (`createPathFetchStub`, `createLocalStorageStub`), and
@@ -1049,4 +1051,4 @@ modules under `public/` get plain unit tests of their own, since they need nothi
 jsdom `document`. The GraphQL schema/resolvers
 (`test/graphql.test.js`) and the Worker's routing (`test/worker.test.js`) are tested the
 same way — the Worker's `ASSETS` binding stubbed, rather than a mocked `fetch`. CI runs
-them on every PR (`.github/workflows/test.yml`).
+`scripts/check.sh` on every PR (`.github/workflows/test.yml`).

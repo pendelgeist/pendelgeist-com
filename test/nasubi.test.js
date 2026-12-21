@@ -189,3 +189,24 @@ test('switching datasets fetches and renders the newly selected dataset', async 
   assert.equal(rows.length, 1);
   assert.equal(rows[0].children[1].textContent, 'Bone-in short rib');
 });
+
+test('a dataset that fails to load says so under Browse Data and leaves the analysis up', async () => {
+  const { 'entries-japan.json': _, ...withoutDefault } = routesFor();
+  const koreaEntries = [{ jp: '骨付きカルビ肉', en: 'Bone-in short rib', month: '01' }];
+  const { document } = await loadApp({ routes: { ...withoutDefault, 'entries-korea.json': koreaEntries } });
+
+  assert.match(document.getElementById('dataTableWrap').textContent, /ERROR: HTTP 404/);
+  assert.match(document.getElementById('japanSections').textContent, /The Economics/);
+
+  // The picker still works, so one bad file doesn't take the others with it.
+  const pick = async (id) => {
+    const select = /** @type {any} */ (document.getElementById('datasetSelect'));
+    select.value = id;
+    select.dispatchEvent(new document.defaultView.Event('change', { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  };
+  await pick('entries-korea');
+  assert.equal(document.querySelectorAll('#dataTableWrap tbody tr').length, 1);
+  await pick('winnings-japan');
+  assert.match(document.getElementById('dataTableWrap').textContent, /ERROR: HTTP 404/);
+});

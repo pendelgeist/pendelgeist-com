@@ -28,8 +28,8 @@ import {
  * @property {string} titleJP
  * @property {{ season?: string, year: number }} [aired] - when it first aired, from AniList (see aired.js)
  * @property {import('./reviews.js').Review[]} reviews - oldest first; the latest is the current verdict
- * @property {true|number[]} [op] - optional marking: an opening worth remembering, `true` or the numbers liked ([1, 2])
- * @property {true|number[]} [ed] - optional marking: an ending worth remembering, `true` or the numbers liked ([3])
+ * @property {number[]} [op] - optional marking: the numbers of the openings worth remembering ([1, 2])
+ * @property {number[]} [ed] - optional marking: the numbers of the endings worth remembering ([3])
  * @property {Watched} [watched] - optional: when the first and last episodes were watched, the last episode reached, and whether it got finished
  * @property {string} season
  * @property {string} seasonName
@@ -511,7 +511,7 @@ function applyStateFromUrl() {
   if (dom.searchInput) dom.searchInput.value = params.get('q') ?? '';
   if (dom.sortBy) {
     const sort = params.get('sort') ?? '';
-    dom.sortBy.value = sort in SORTERS ? sort : 'recent';
+    dom.sortBy.value = Object.hasOwn(SORTERS, sort) ? sort : 'recent';
   }
   chipFilters = chipFiltersFromParams(params);
 }

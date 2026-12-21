@@ -53,6 +53,12 @@ async function handleGraphQL(request, env) {
   if (!query) {
     return jsonResponse({ errors: [{ message: 'Missing "query"' }] }, 400);
   }
+  // graphql-js assumes these types, and answers a wrong one with an error about its own internals.
+  const problem = typeof query !== 'string' ? '"query" has to be a string'
+    : variables != null && (typeof variables !== 'object' || Array.isArray(variables)) ? '"variables" has to be an object'
+      : operationName != null && typeof operationName !== 'string' ? '"operationName" has to be a string'
+        : null;
+  if (problem) return jsonResponse({ errors: [{ message: problem }] }, 400);
 
   const result = await graphql({
     schema: getSchema(),
