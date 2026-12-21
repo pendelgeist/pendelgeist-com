@@ -1035,10 +1035,13 @@ the Worker.
 
 ```
 npm install
-npm test
+npm run check   # everything CI runs: the tests, and a trial bundle of the Worker
+npm test        # just the tests
 npm run dev     # wrangler dev, for exercising the Worker (including /graphql) locally
-npm run deploy  # wrangler deploy
 ```
+
+Merging to `main` deploys the site through Cloudflare Workers Builds, and each pull request gets a
+preview link from it. `npm run deploy` deploys by hand, which is rarely needed.
 
 Tests (`test/`) run against the real `app.js` and `index.html` with a mocked
 `fetch`/`localStorage` via jsdom — see `test/helpers.js` for the page loaders (`loadApp`) and stubs (`createPathFetchStub`, `createLocalStorageStub`), and
@@ -1048,4 +1051,4 @@ modules under `public/` get plain unit tests of their own, since they need nothi
 jsdom `document`. The GraphQL schema/resolvers
 (`test/graphql.test.js`) and the Worker's routing (`test/worker.test.js`) are tested the
 same way — the Worker's `ASSETS` binding stubbed, rather than a mocked `fetch`. CI runs
-them on every PR (`.github/workflows/test.yml`).
+`scripts/check.sh` on every PR (`.github/workflows/test.yml`).
